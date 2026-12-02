@@ -8,6 +8,13 @@ limited to groups in the assignment grouping.
 Thanks to Tim Ellis (TimEllis) for reporting.
 https://github.com/marcusgreen/moodle-report_advancedgrading/issues/31
 
+Marking Guide reports now show the criterion name (shortname) in the
+column headers (issue #52). Previously the optional "Description for
+students" field was used, so headers were often empty.
+
+Thanks to FionaGG for reporting.
+https://github.com/marcusgreen/moodle-report_advancedgrading/issues/52
+
 ### Version 1.08 Oct 2026
 Declared support for Moodle 5.3 and added MOODLE_503_STABLE to the CI
 matrix. The CI Grunt step now runs on the main branch job (it previously
