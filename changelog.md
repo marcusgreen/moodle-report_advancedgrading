@@ -1,4 +1,9 @@
 ### Unreleased
+Grading data in the report table is now displayed consistently
+with core grading forms. Criterion feedback, level definitions,
+scores, grade and grader are output as plain text, and overall
+feedback is passed through format_text() with its stored format.
+
 The report now respects the assignment group mode (issue #31). In
 separate groups mode a user without moodle/site:accessallgroups only
 sees students in their active group, in the page and in downloads.
