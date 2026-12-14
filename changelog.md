@@ -1,4 +1,8 @@
 ### Unreleased
+Removed classes/external.php. It was an unused copy of the
+report_competency web service class that could not run, and no web
+service was ever registered for it.
+
 Downloaded files now get well formed HTTP headers. The filename in
 Content-Disposition is quoted correctly and passed through
 clean_filename(), and CSV downloads use the text/csv content type.

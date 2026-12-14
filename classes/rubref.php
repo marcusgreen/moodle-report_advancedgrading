@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * This is the external API for this report.
+ * Report data for the rubric refined (rubref) grading method.
  *
  * @package    report_advancedgrading
  * @copyright  2022 Marcus Green
