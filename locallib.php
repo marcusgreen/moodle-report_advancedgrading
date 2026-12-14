@@ -512,6 +512,29 @@ function report_advancedgrading_neutralise_formulas(Spreadsheet $spreadsheet): v
 }
 
 /**
+ * Build the http headers for a download.
+ *
+ * The filename is cleaned so characters such as quotes in the
+ * course or assignment name cannot break the header.
+ *
+ * @param string $filename filename without extension
+ * @param string $filetype Xlsx or Csv
+ * @return string[] header lines
+ */
+function report_advancedgrading_download_headers(string $filename, string $filetype): array {
+    if ($filetype == 'Xlsx') {
+        $contenttype = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+    } else {
+        $contenttype = 'text/csv; charset=utf-8';
+    }
+    $filename = clean_filename($filename . '.' . strtolower($filetype));
+    return [
+        'Content-Type: ' . $contenttype,
+        'Content-Disposition: attachment; filename="' . $filename . '"',
+    ];
+}
+
+/**
  * Output the http header
  *
  * @param string $filename
@@ -519,14 +542,9 @@ function report_advancedgrading_neutralise_formulas(Spreadsheet $spreadsheet): v
  * @return boolean
  */
 function output_header(string $filename, string $filetype): bool {
-    if ($filetype == 'Xlsx') {
-        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-    } else {
-        header('Content-Type: application/text/csv');
+    foreach (report_advancedgrading_download_headers($filename, $filetype) as $header) {
+        header($header);
     }
-    $filetype = strtolower($filetype);
-    $filename = $filename . "." . $filetype;
-    header('Content-Disposition: attachment;filename="' . $filename);
     return true;
 }
 

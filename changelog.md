@@ -1,4 +1,8 @@
 ### Unreleased
+Downloaded files now get well formed HTTP headers. The filename in
+Content-Disposition is quoted correctly and passed through
+clean_filename(), and CSV downloads use the text/csv content type.
+
 Grading data in the report table is now displayed consistently
 with core grading forms. Criterion feedback, level definitions,
 scores, grade and grader are output as plain text, and overall
