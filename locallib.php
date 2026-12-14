@@ -522,11 +522,10 @@ function output_header(string $filename, string $filetype): bool {
     if ($filetype == 'Xlsx') {
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     } else {
-        header('Content-Type: application/text/csv');
+        header('Content-Type: text/csv; charset=utf-8');
     }
-    $filetype = strtolower($filetype);
-    $filename = $filename . "." . $filetype;
-    header('Content-Disposition: attachment;filename="' . $filename);
+    $filename = clean_filename($filename . '.' . strtolower($filetype));
+    header('Content-Disposition: attachment; filename="' . $filename . '"');
     return true;
 }
 
