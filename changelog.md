@@ -1,4 +1,7 @@
-### Unreleased
+### Version 1.9.0 Dec 2026
+Release numbers now follow semantic versioning (MAJOR.MINOR.PATCH).
+1.9.0 is the release after 1.08.
+
 New setting "Use site identity fields" (issue #50, default off). When
 enabled, the student identity columns follow the site showuseridentity
 setting, including custom profile fields, and are only shown to users
