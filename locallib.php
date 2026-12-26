@@ -144,7 +144,8 @@ function report_advancedgrading_get_identity_fields(\context $context): array {
 
 /**
  * Get the ordered student columns for the report, keyed by field name with
- * the column label as the value.
+ * the column label as the value. Labels are ready for output: lang strings,
+ * or custom profile field names already passed through format_string().
  *
  * When usesiteidentity is off the profilefields setting is used unchanged.
  * When it is on, email and idnumber from profilefields are ignored and the
@@ -225,7 +226,7 @@ function header_fields(array $data, array $criteria, \stdClass $course, \cm_info
     $criterion = [];
     $data['studentheaders'] = "";
     foreach ($data['columns'] as $label) {
-            $data['studentheaders'] .= "<th " . $data['headerstyle'] . "><b>" . s($label) . "</b></th>";
+            $data['studentheaders'] .= "<th " . $data['headerstyle'] . "><b>" . $label . "</b></th>";
     }
     return $data;
 }

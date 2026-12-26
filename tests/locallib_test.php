@@ -331,7 +331,7 @@ final class locallib_test extends \advanced_testcase {
         global $DB;
         $this->resetAfterTest();
         $field = $this->getDataGenerator()->create_custom_profile_field([
-            'shortname' => 'studentref', 'name' => 'Student reference', 'datatype' => 'text',
+            'shortname' => 'studentref', 'name' => 'Student ref & code', 'datatype' => 'text',
         ]);
         set_config('usesiteidentity', 1, 'report_advancedgrading');
         set_config('showuseridentity', 'profile_field_studentref');
@@ -339,7 +339,10 @@ final class locallib_test extends \advanced_testcase {
 
         $data = $this->init_rubric_data();
         $this->assertSame(['username', 'profile_field_studentref'], $data['profilefields']);
-        $this->assertSame('Student reference', $data['columns']['profile_field_studentref']);
+        $this->assertSame('Student ref &amp; code', $data['columns']['profile_field_studentref']);
+        // The label is escaped once by format_string(), not again for the header.
+        $this->assertStringContainsString('<b>Student ref &amp; code</b>', $data['studentheaders']);
+        $this->assertStringNotContainsString('&amp;amp;', $data['studentheaders']);
 
         $rubric = new rubric();
         $records = $rubric->get_data($data['assign'], $data['cm']);

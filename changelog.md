@@ -20,6 +20,14 @@ students" field was used, so headers were often empty.
 Thanks to FionaGG for reporting.
 https://github.com/marcusgreen/moodle-report_advancedgrading/issues/52
 
+New setting "Use site identity fields" (issue #50, default off). When
+enabled, the student identity columns follow the site showuseridentity
+setting, including custom profile fields, and are only shown to users
+with moodle/site:viewuseridentity in the assignment context, matching
+mod_assign. Email and ID number in the plugin profile fields setting are
+then ignored. Blind marking also hides the site identity fields.
+https://github.com/marcusgreen/moodle-report_advancedgrading/issues/50
+
 ### Version 1.08 Oct 2026
 Declared support for Moodle 5.3 and added MOODLE_503_STABLE to the CI
 matrix. The CI Grunt step now runs on the main branch job (it previously
