@@ -1,4 +1,15 @@
 ### Unreleased
+New setting "Use site identity fields" (issue #50, default off). When
+enabled, the student identity columns follow the site showuseridentity
+setting, including custom profile fields, and are only shown to users
+with moodle/site:viewuseridentity in the assignment context, matching
+mod_assign. Email and ID number in the plugin profile fields setting are
+then ignored. Blind marking also hides the site identity fields.
+https://github.com/marcusgreen/moodle-report_advancedgrading/issues/50
+
+Moodle 4.5 is supported again. The minimum version is lowered from 5.0
+to 4.5 and MOODLE_405_STABLE (PHP 8.1) is added to the CI matrix.
+
 Removed classes/external.php. It was an unused copy of the
 report_competency web service class that could not run, and no web
 service was ever registered for it.
@@ -6,6 +17,10 @@ service was ever registered for it.
 Downloaded files now get well formed HTTP headers. The filename in
 Content-Disposition is quoted correctly and passed through
 clean_filename(), and CSV downloads use the text/csv content type.
+The course and activity names in the filename and sheet title are
+passed through format_string(), so multi-language markup no longer
+appears in them, and the filename is limited to 200 bytes so long
+multibyte names can still be saved.
 
 Grading data in the report table is now displayed consistently
 with core grading forms. Criterion feedback, level definitions,

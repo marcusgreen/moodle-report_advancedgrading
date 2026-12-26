@@ -30,13 +30,14 @@ global $CFG;
 require_once($CFG->dirroot . '/report/advancedgrading/locallib.php');
 
 /**
- * Tests for report_advancedgrading_download_headers().
+ * Tests for report_advancedgrading_download_headers() and report_advancedgrading_download_names().
  *
  * @package    report_advancedgrading
  * @copyright  2026 Marcus Green
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later.
  */
 #[\PHPUnit\Framework\Attributes\CoversFunction('report_advancedgrading_download_headers')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('report_advancedgrading_download_names')]
 final class download_headers_test extends \advanced_testcase {
     /**
      * Xlsx downloads get the spreadsheet content type and a quoted filename.
@@ -72,5 +73,53 @@ final class download_headers_test extends \advanced_testcase {
             'Content-Disposition: attachment; filename="Maths_A__Stats;_Café-Essay1.csv"',
             $headers[1]
         );
+    }
+
+    /**
+     * Long multibyte names are cut to 200 bytes without splitting a character,
+     * and the extension is kept.
+     */
+    public function test_filename_byte_limit(): void {
+        $name = str_repeat('数学', 60) . '-' . str_repeat('作文', 40);
+        $headers = report_advancedgrading_download_headers($name, 'Xlsx');
+
+        $this->assertMatchesRegularExpression('/^Content-Disposition: attachment; filename="(.*)\.xlsx"$/u', $headers[1]);
+        preg_match('/filename="(.*)\.xlsx"/u', $headers[1], $matches);
+        $this->assertLessThanOrEqual(200, strlen($matches[1]));
+        $this->assertTrue(mb_check_encoding($matches[1], 'UTF-8'));
+        $this->assertStringStartsWith('数学数学', $matches[1]);
+    }
+
+    /**
+     * Multi-language markup in the course and activity names is filtered,
+     * and the sheet title is cut by characters, not bytes.
+     */
+    public function test_download_names_multilang(): void {
+        $this->resetAfterTest();
+        filter_set_global_state('multilang', TEXTFILTER_ON);
+        filter_set_applies_to_strings('multilang', true);
+        \filter_manager::reset_caches();
+
+        $generator = $this->getDataGenerator();
+        $course = $generator->create_course([
+            'fullname' => '<span lang="en" class="multilang">Maths 101</span>'
+                . '<span lang="fr" class="multilang">Mathématiques 101</span>',
+        ]);
+        $assign = $generator->create_module('assign', [
+            'course' => $course->id,
+            'name' => '<span lang="en" class="multilang">Essay & notes</span>'
+                . '<span lang="fr" class="multilang">Rédaction</span>',
+        ]);
+        $cm = get_fast_modinfo($course)->get_cm($assign->cmid);
+
+        $names = report_advancedgrading_download_names($course, $cm);
+        $this->assertSame('Maths_101-Essay_&_notes', $names['filename']);
+        $this->assertSame('Essay_&_notes', $names['sheettitle']);
+
+        // The sheet title is cut to 30 characters without splitting a multibyte character.
+        $assign = $generator->create_module('assign', ['course' => $course->id, 'name' => str_repeat('é', 40)]);
+        $cm = get_fast_modinfo($course)->get_cm($assign->cmid);
+        $names = report_advancedgrading_download_names($course, $cm);
+        $this->assertSame(str_repeat('é', 30), $names['sheettitle']);
     }
 }
