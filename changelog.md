@@ -28,6 +28,9 @@ mod_assign. Email and ID number in the plugin profile fields setting are
 then ignored. Blind marking also hides the site identity fields.
 https://github.com/marcusgreen/moodle-report_advancedgrading/issues/50
 
+Moodle 4.5 is supported again. The minimum version is lowered from 5.0
+to 4.5 and MOODLE_405_STABLE (PHP 8.1) is added to the CI matrix.
+
 ### Version 1.08 Oct 2026
 Declared support for Moodle 5.3 and added MOODLE_503_STABLE to the CI
 matrix. The CI Grunt step now runs on the main branch job (it previously
