@@ -81,7 +81,8 @@ jobs:
         run: moodle-plugin-ci phpmd
 
       - name: Moodle Code Checker
-        if: ${{ always() }}
+        # Only on the newest branch: moodle-cs for 4.5 does not read PHPUnit coverage attributes.
+        if: ${{ always() && matrix.moodle-branch == 'MOODLE_503_STABLE' }}
         run: moodle-plugin-ci codechecker --max-warnings 0
 
       - name: Moodle PHPDoc Checker
